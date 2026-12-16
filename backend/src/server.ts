@@ -10,6 +10,9 @@ import appointmentRoutes from './routes/appointmentRoutes';
 import consultationRoutes from './routes/consultationRoutes';
 import bedRoutes from './routes/bedRoutes';
 import admissionRoutes from './routes/admissionRoutes';
+import billingRoutes from './routes/billingRoutes';
+import dischargeRoutes from './routes/dischargeRoutes';
+import dashboardRoutes from './routes/dashboardRoutes';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -42,6 +45,9 @@ app.use('/api/appointments', appointmentRoutes);
 app.use('/api/consultations', consultationRoutes);
 app.use('/api/beds', bedRoutes);
 app.use('/api/admissions', admissionRoutes);
+app.use('/api/bills', billingRoutes);
+app.use('/api/discharges', dischargeRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 // 404 Route Handler
 app.use((req: Request, res: Response) => {
