@@ -17,10 +17,21 @@ import dashboardRoutes from './routes/dashboardRoutes';
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
+// Normalize allowed origins (supports comma-separated URLs & removes trailing slashes)
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((url) => url.trim().replace(/\/$/, ''));
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const normalizedOrigin = origin.replace(/\/$/, '');
+      if (allowedOrigins.includes(normalizedOrigin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS policy blocked origin: ${origin}`));
+    },
     credentials: true,
   })
 );
@@ -67,7 +78,6 @@ app.use((err: Error & { statusCode?: number }, _req: Request, res: Response, _ne
   });
 });
 
-// Start Server after Database Connection
 const startServer = async () => {
   await connectDB();
   app.listen(PORT, () => {
