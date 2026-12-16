@@ -7,6 +7,10 @@ import { DashboardPage } from './pages/DashboardPage';
 import { PatientsPage } from './pages/PatientsPage';
 import { AppointmentsPage } from './pages/AppointmentsPage';
 import { ConsultationsPage } from './pages/ConsultationsPage';
+import { AdmissionsPage } from './pages/AdmissionsPage';
+import { BillingPage } from './pages/BillingPage';
+import { DischargePage } from './pages/DischargePage';
+import { StaffPage } from './pages/StaffPage';
 import type { UserRole } from './types/hims';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode; roles?: UserRole[] }> = ({
@@ -34,15 +38,6 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; roles?: UserRole[] }
   return <>{children}</>;
 };
 
-const PlaceholderModule: React.FC<{ title: string; phase: string }> = ({ title, phase }) => (
-  <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-    <h2 className="text-xl font-bold text-slate-900">{title}</h2>
-    <p className="text-sm text-slate-500 mt-1">
-      Authenticated session active. Full interactive UI for this module is coming in {phase}.
-    </p>
-  </div>
-);
-
 export function App() {
   return (
     <AuthProvider>
@@ -69,27 +64,21 @@ export function App() {
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="admissions"
-              element={<PlaceholderModule title="IPD Admissions & Bed Allocation" phase="Phase 8" />}
-            />
+            <Route path="admissions" element={<AdmissionsPage />} />
             <Route
               path="billing"
               element={
                 <ProtectedRoute roles={['ADMIN', 'RECEPTION']}>
-                  <PlaceholderModule title="Billing & Payments" phase="Phase 8" />
+                  <BillingPage />
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="discharge"
-              element={<PlaceholderModule title="Patient Discharge Desk" phase="Phase 8" />}
-            />
+            <Route path="discharge" element={<DischargePage />} />
             <Route
               path="staff"
               element={
                 <ProtectedRoute roles={['ADMIN']}>
-                  <PlaceholderModule title="Doctors & Staff Management" phase="Phase 8" />
+                  <StaffPage />
                 </ProtectedRoute>
               }
             />
