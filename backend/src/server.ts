@@ -5,6 +5,11 @@ import morgan from 'morgan';
 import { connectDB } from './config/db';
 import authRoutes from './routes/authRoutes';
 import doctorRoutes from './routes/doctorRoutes';
+import patientRoutes from './routes/patientRoutes';
+import appointmentRoutes from './routes/appointmentRoutes';
+import consultationRoutes from './routes/consultationRoutes';
+import bedRoutes from './routes/bedRoutes';
+import admissionRoutes from './routes/admissionRoutes';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -32,6 +37,11 @@ app.get('/api/health', (_req: Request, res: Response) => {
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/doctors', doctorRoutes);
+app.use('/api/patients', patientRoutes);
+app.use('/api/appointments', appointmentRoutes);
+app.use('/api/consultations', consultationRoutes);
+app.use('/api/beds', bedRoutes);
+app.use('/api/admissions', admissionRoutes);
 
 // 404 Route Handler
 app.use((req: Request, res: Response) => {
