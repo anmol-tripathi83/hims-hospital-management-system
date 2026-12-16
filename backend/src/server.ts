@@ -3,6 +3,8 @@ import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
 import { connectDB } from './config/db';
+import authRoutes from './routes/authRoutes';
+import doctorRoutes from './routes/doctorRoutes';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -26,6 +28,10 @@ app.get('/api/health', (_req: Request, res: Response) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// API Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/doctors', doctorRoutes);
 
 // 404 Route Handler
 app.use((req: Request, res: Response) => {
