@@ -136,3 +136,19 @@ Frontend runs at http://localhost:5173.
 - **No Real Payment Gateway:** Payment modes (UPI, Cash, Card, Bank Transfer, Insurance) record manual settlement entries without third-party payment gateway integration.
 - **Manual Room Charge Quantity:** Room/bed days are entered as itemized quantity lines on the bill rather than computed automatically by a midnight cron job.
 - **Third-Party Libraries Disclosure:** Built using React, Express, Mongoose, Zod, Tailwind CSS, and Lucide Icons.
+
+## Third-Party Services & AI Disclosure
+
+### Engineering Ownership
+All stack decisions (MongoDB Atlas + Mongoose, TypeScript, Vite/React/Tailwind, `ADMIN`/`RECEPTION`/`DOCTOR` RBAC), repository management, database provisioning and seeding (`hims_db`), environment/secret configuration, phase-wise local build verification, Render deployment setup, live browser/network debugging, end-to-end workflow testing, and walkthrough recording were driven and validated by the author.
+
+### AI-Assisted Development
+* **Tool:** Google Gemini
+* **Scope of Material Assistance:** Used as a pair-programming assistant to accelerate this 48-hour MVP by drafting phase-wise planning, initial TypeScript scaffolding and generated code across backend modules (Mongoose schemas, Express controllers/routes, auth middleware) and frontend views (React pages, layouts, and API client), troubleshooting TypeScript/Render production build and CORS/URI configuration issues, and structuring the `README.md` and API endpoint table.
+* **Validation:** Generated modules were integrated step-by-step, compiled with `tsc`/Vite builds, tested against live MongoDB Atlas data via API and browser flows, and verified across the full 8-step patient journey before submission.
+
+### Templates, Libraries & Cloud Services
+* **Project Template:** Vite `react-ts` starter (`create-vite`)
+* **Core Open-Source Packages:** Express, Mongoose, Zod, JWT (`jsonwebtoken`), `bcryptjs`, CORS, Morgan, React, React Router, Axios, Tailwind CSS, Lucide Icons, TypeScript, and `tsx` (exact versions locked in `backend/package.json` and `frontend/package.json`).
+* **Optional Container Configs:** `backend/Dockerfile` and `frontend/Dockerfile` (`node:22-alpine`, `nginx:alpine`) are provided as optional build templates; the live deployment runs directly on Render's Node Web Service and Static Site runtimes.
+* **Infrastructure & Hosting:** MongoDB Atlas (fictional demo database), GitHub (source control), Render (backend API & frontend hosting), and Google Drive (walkthrough video).
