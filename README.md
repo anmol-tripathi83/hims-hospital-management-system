@@ -7,9 +7,10 @@ A responsive, role-aware full-stack Hospital Information Management System (HIMS
 
 ## Live Deployment & Reviewer Credentials
 
-* **Live Frontend URL:** `https://<your-frontend-service>.onrender.com` *(Replace after Render deploy)*
-* **Live Backend API URL:** `https://<your-backend-service>.onrender.com/api` *(Replace after Render deploy)*
-* **Health Check:** `https://<your-backend-service>.onrender.com/api/health`
+* **Live Frontend URL:** `https://hims-hospital-portal.onrender.com` 
+* **Live Backend API URL:** `https://hims-backend-api.onrender.com/api` 
+* **Health Check:** `https://hims-backend-api.onrender.com/api/health`
+* **Live Demo Video** `https://drive.google.com/file/d/1DFLjXUUzCaL_8QpURMvn_MTF0EbvMBSl/view?usp=sharing`
 
 ### Reviewer Demo Credentials (Seeded Accounts)
 
@@ -20,6 +21,8 @@ A responsive, role-aware full-stack Hospital Information Management System (HIMS
 | **Doctor (Cardiology)** | `dr.sharma@hims.demo` | `Password@123` | View OPD queue, record symptoms/diagnosis/notes/prescriptions, view inpatient & discharge records |
 | **Doctor (General Med)** | `dr.priya@hims.demo` | `Password@123` | View OPD queue, record consultations & prescriptions |
 
+**Note:** All Already diplayed on login page to ease login process.
+
 ---
 
 ## Chosen Tech Stack
@@ -27,7 +30,10 @@ A responsive, role-aware full-stack Hospital Information Management System (HIMS
 * **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, React Router v6, Axios, Lucide Icons
 * **Backend:** Node.js, Express.js, TypeScript, Zod (request schema validation), JWT (`jsonwebtoken`), `bcryptjs`
 * **Database:** MongoDB Atlas with Mongoose ODM
-* **Deployment & Containers:** Render (Web Service + Static Site), Dockerfiles included for `backend/` and `frontend/`
+* **Deployment:** Render (Web Service + Static Site)
+
+### Optional: Docker Support
+Production `Dockerfile`s are included in `backend/` and `frontend/` for optional containerized deployment (the live demo on Render uses Render's Node Web Service and Static Site runtimes directly).
 
 ---
 
